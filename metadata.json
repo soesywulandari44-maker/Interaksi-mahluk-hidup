@@ -1,0 +1,6 @@
+{
+  "name": "Petualangan Ekosistem Kebun Raya Bogor",
+  "description": "Media pembelajaran interaktif IPA SMP Kelas 7 tentang interaksi makhluk hidup, rantai makanan, pencemaran, dan pemanasan global bersama Ahli Biologi Jenaira Rivani Habibah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

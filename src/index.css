@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F6FAF7;
+    color: #0F172A;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 3D Playful Kebun Raya Isometric Stage Utilities */
+.stage-3d-wrap {
+  perspective: 1100px;
+}
+
+.stage-3d-board {
+  transform: rotateX(14deg) rotateY(-4deg);
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stage-3d-board:hover {
+  transform: rotateX(10deg) rotateY(0deg);
+}
+
+/* Accessible high-contrast custom range slider */
+input[type="range"].eco-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  border-radius: 999px;
+  background: #DCE8DF;
+  outline: none;
+}
+
+input[type="range"].eco-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #059669;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].eco-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #047857;
+}
+
+input[type="range"].eco-slider:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid #0284C7;
+  outline-offset: 2px;
+}
+
+/* Playful animations with prefers-reduced-motion compliance */
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes wingFlutter {
+  0%, 100% { transform: scaleX(1) translateY(0px); }
+  50% { transform: scaleX(0.75) translateY(-3px); }
+}
+
+@keyframes confettiDrop {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(280px) rotate(360deg); opacity: 0; }
+}
+
+.anim-float {
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+.anim-flutter {
+  animation: wingFlutter 1.4s ease-in-out infinite;
+}
+
+.anim-confetti {
+  animation: confettiDrop 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-flutter,
+  .anim-confetti,
+  .stage-3d-board {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
